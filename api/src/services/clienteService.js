@@ -109,7 +109,13 @@ function criarClienteService(clienteRepository, agendamentoRepository) {
     async atualizar(id, dados, parcial = false) {
       const clienteExistente = await buscarPorId(id);
       const camposAtualizados = normalizarDados(dados, parcial);
-      const clienteFinal = { ...clienteExistente, ...camposAtualizados };
+      // A linha do PostgreSQL também contém id e datas. Somente os campos de domínio podem seguir para a validação.
+      const clienteFinal = {
+        nome: clienteExistente.nome,
+        telefone: clienteExistente.telefone,
+        email: clienteExistente.email || "",
+        ...camposAtualizados
+      };
 
       // Após combinar PATCH com o registro atual, valida o objeto completo antes de persistir.
       const dadosValidos = normalizarDados(clienteFinal);

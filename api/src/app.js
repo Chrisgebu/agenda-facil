@@ -1,11 +1,21 @@
 // Configura o Express e registra as rotas. Este arquivo não contém regra de negócio nem SQL.
 const express = require("express");
+const cors = require("cors");
 const clientesRoutes = require("./routes/clientes.routes");
 const agendamentosRoutes = require("./routes/agendamentos.routes");
 const AppError = require("./utils/AppError");
 const { respostaErro } = require("./utils/resposta");
 
 const app = express();
+
+// Libera a aplicação React local para chamar esta API durante o desenvolvimento.
+app.use(cors({
+  origin: process.env.FRONTEND_ORIGIN
+    ? process.env.FRONTEND_ORIGIN.split(",")
+    : ["http://localhost:5173", "http://127.0.0.1:5173"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  allowedHeaders: ["Content-Type"]
+}));
 
 // Traduz corpos JSON para req.body antes dos controllers receberem a requisição.
 app.use(express.json());

@@ -1,0 +1,135 @@
+/* Variáveis de cor compartilhadas para manter o visual simples e consistente. */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2933;
+  background: #f5f7f8;
+  line-height: 1.5;
+}
+
+/* Impede que padding e borda ultrapassem a largura dos elementos. */
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+/* Cabeçalho e rodapé usam a mesma cor de identidade da aplicação. */
+.cabecalho,
+footer {
+  color: #ffffff;
+  background: #245372;
+}
+
+.conteudo-cabecalho,
+.conteudo-principal,
+footer p {
+  width: min(100% - 32px, 1080px);
+  margin: 0 auto;
+}
+
+.conteudo-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: 1.6rem; }
+
+/* Abas são botões porque trocam o estado da tela sem navegar para outro documento. */
+nav { display: flex; gap: 8px; }
+.aba { border-color: transparent; background: transparent; }
+.aba.ativa, .aba:hover, .aba:focus { background: #1b425c; }
+
+.conteudo-principal { padding: 28px 0; }
+
+/* Texto introdutório da tela exclusiva de consulta à agenda. */
+.introducao { margin-bottom: 20px; }
+
+/* Painel e card agrupam conteúdo com o mínimo de decoração necessário para leitura. */
+.painel,
+.card {
+  border: 1px solid #c7d1d8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.painel { margin-bottom: 20px; padding: 22px; }
+.card { padding: 16px; border-left: 4px solid #245372; }
+.lista { display: grid; gap: 12px; }
+
+/* Campos em grade no desktop, com largura total em telas menores. */
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.campo { min-width: 0; }
+.campo:last-of-type { grid-column: 1 / -1; }
+label { display: block; margin-bottom: 6px; font-weight: 700; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #8d9aa3;
+  border-radius: 4px;
+  color: inherit;
+  background: #ffffff;
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus, button:focus { outline: 3px solid #a9c9dd; outline-offset: 1px; }
+
+/* Erro pequeno, vermelho e imediatamente abaixo do campo que exige correção. */
+.erro-campo {
+  display: block;
+  margin-top: 5px;
+  color: #a12626;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; grid-column: 1 / -1; }
+button {
+  cursor: pointer;
+  padding: 9px 13px;
+  border: 1px solid #1b425c;
+  border-radius: 4px;
+  color: #ffffff;
+  background: #245372;
+  font: inherit;
+}
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+.secundario { color: #1b425c; background: #ffffff; }
+.perigo { border-color: #8b2a2a; background: #a33a3a; }
+
+/* Mensagens gerais ficam reservadas para sucesso, carregamento e falhas sem campo correspondente. */
+.mensagem, .estado, .aviso {
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #245372;
+  border-radius: 4px;
+  background: #e9f2f7;
+}
+.mensagem { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.mensagem.sucesso { color: #214c2d; border-color: #5c8b68; background: #eef8f0; }
+.mensagem.erro { color: #822424; border-color: #b85e5e; background: #fff0f0; }
+.fechar-mensagem { padding: 0; border: 0; color: inherit; background: transparent; font-size: 1.25rem; }
+.aviso { color: #6a4811; border-color: #c69a48; background: #fff8e9; }
+
+/* Status é uma marca visual curta dentro dos cards de agendamento. */
+.status { font-weight: 700; }
+.status.cancelado { color: #6b7280; }
+.status.confirmado { color: #1a6b42; }
+.status.concluido { color: #1b5d8b; }
+
+footer { padding: 18px 0; }
+footer p { margin-bottom: 0; }
+
+/* A grade e o menu passam a ocupar uma coluna, mantendo a interface utilizável no celular. */
+@media (max-width: 620px) {
+  .conteudo-cabecalho { align-items: flex-start; flex-direction: column; }
+  nav { width: 100%; }
+  .aba { flex: 1; }
+  form { grid-template-columns: 1fr; }
+  .campo:last-of-type, .acoes { grid-column: auto; }
+  .acoes button { width: 100%; }
+  .conteudo-cabecalho, .conteudo-principal, footer p { width: min(100% - 24px, 1080px); }
+  .painel { padding: 16px; }
+}

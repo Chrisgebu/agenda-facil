@@ -1,5 +1,8 @@
 # Dependências instaladas localmente pelo npm não devem ir para o repositório.
 node_modules/
 
+# Arquivos gerados pelo Vite podem ser reconstruídos com npm.cmd run build.
+frontend/dist/
+
 # Arquivos de ambiente costumam guardar configurações específicas da máquina.
 .env
